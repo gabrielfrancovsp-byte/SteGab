@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosso Casamento</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            background: #faf7f7;
+            color: #444;
+            text-align: center;
+        }
+        header {
+            padding: 20px;
+        }
+        .hero-img {
+            width: 100%;
+            max-width: 450px;
+            border-radius: 12px;
+            margin: 20px auto;
+            display: block;
+        }
+        h1 {
+            font-size: 26px;
+            margin-top: 10px;
+            color: #b57ba6;
+        }
+        .section {
+            padding: 20px;
+        }
+        .card {
+            background: #fff;
+            padding: 18px;
+            border-radius: 12px;
+            max-width: 450px;
+            margin: 15px auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.06);
+        }
+        .btn {
+            display: inline-block;
+            background: #b57bff;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        .btn:hover {
+            background: #a46b97;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+            
+        <h1>Nosso Casamento</h1>
+    </header>
+
+    <div class="card">
+    <h2>📅 Data</h2>
+    <p><strong>07 de Fevereiro de 2026</strong></p>
+
+    <h3 style="margin-top: 15px; color:#b57bff;">⏳ Contagem Regressiva</h3>
+    <p id="countdown" style="font-size:18px; font-weight:bold;"></p>
+</div>
+
+<script>
+    function atualizarContagem() {
+        const dataCasamento = new Date("2026-02-07T00:00:00");
+        const agora = new Date();
+        const diff = dataCasamento - agora;
+
+        if (diff <= 0) {
+            document.getElementById("countdown").innerHTML = "É hoje! 💍✨";
+            return;
+        }
+
+        const dias = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const horas = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutos = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        const segundos = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            `${dias} dias ${horas}h ${minutos}m ${segundos}s`;
+    }
+
+    setInterval(atualizarContagem, 1000);
+    atualizarContagem();
+</script>
+
+        <div class="card">
+            <h2>📍 Local</h2>
+            <p>R. Sem Denominacao, 6170<br>Rancho Nicodemus (Chacará com dois Portões) </p>
+            <a class="btn" href="https://www.google.com/maps/place/R.+Sem+Denominacao,+6170+-+Vila+Grego,+Santa+B%C3%A1rbara+d'Oeste+-+SP,+13451-108/@-22.7994482,-47.4581274,17z/data=!3m1!4b1!4m6!3m5!1s0x94c620af6c6cdd5b:0xe97ac7a6de4db5ab!8m2!3d-22.7994482!4d-47.4555525!16s%2Fg%2F11f3ngyrrw?entry=ttu&g_ep=EgoyMDI1MTEyMy4xIKXMDSoASAFQAw%3D%3D    " target="_blank">
+                Ver no Mapa
+            </a>
+        </div>
+
+        <div class="card">
+            <h2>🎁 Lista de Presentes</h2>
+            <p>Você pode nos presentear através da nossa lista: </p>
+            <a class="btn" href="https://lista.havan.com.br/Convidado/ItensListaPresente/884393" target="_blank">
+                Acessar Lista
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
